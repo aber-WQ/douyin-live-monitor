@@ -1,15 +1,19 @@
-# 抖音直播监控 · v0.2.32.29
+# 抖音直播监控 · v0.2.32.30
 
 Windows 10 / 11 x64 桌面工具。用一个工作台查看多位主播的在线变化、小时榜、礼物和 PK，按主播和时间复盘互动。
 
-[下载 Windows 版](https://github.com/aber-WQ/douyin-live-monitor/releases/tag/v0.2.32.29) · [使用教程](docs/user-guide.md) · [对应源码](https://github.com/aber-WQ/douyin-live-monitor/tree/v0.2.32.29)
+[下载 Windows 版](https://github.com/aber-WQ/douyin-live-monitor/releases/tag/v0.2.32.30) · [使用教程](docs/user-guide.md) · [对应源码](https://github.com/aber-WQ/douyin-live-monitor/tree/v0.2.32.30)
 
 ## 开始使用
 
-1. 下载带有 Win10-x64 的 ZIP，完整解压到可写目录。登录和人工验证需要本机已安装 Google Chrome（建议系统级安装），公开包不含浏览器。
+1. 下载带有 Win10-x64 的 ZIP，完整解压到可写目录。登录和人工验证会优先使用本机可用的 Chrome。若没有，点击确认即可从 Google 官方获取独立浏览器，约 206 MiB，无需手动安装。请保持窗口开启。
 2. 启动「抖音直播监控.exe」，在工作台点「添加主播」，粘贴直播分享链接。
 3. 根据需要单独开启礼物、弹幕和进场采集。登录礼物监控支持 1～5 路。点击主播名查看本场详情。
 4. 迁移前先退出程序，备份并复制完整 data 目录。不要双开同一数据库，不要上传 data、导出表格、登录资料或个人截图。
+
+## 本版修复
+
+礼物历史翻页固定首次查询时的入库范围，避免同一时刻的新记录挤入后续页。刷新可查看新入库记录。既有连击的数量仍按真实进度更新。
 
 ## 功能与数据范围
 

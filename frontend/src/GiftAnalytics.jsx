@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {GiftValue} from './Valuation.jsx';
 
 const fmt = (value) =>
@@ -327,6 +327,7 @@ export function GiftHistory({ streamer, Modal, onClose }) {
   const [day, setDay] = useState("");
   const [order, setOrder] = useState("desc");
   const [page, setPage] = useState(1);
+  const boundary = useRef(null);
   const [snapshot, setSnapshot] = useState(() => Date.now() / 1000);
   const days = useMemo(
     () =>
@@ -356,7 +357,7 @@ export function GiftHistory({ streamer, Modal, onClose }) {
     const query = new URLSearchParams({
       page: String(page),
       page_size: "50",
-      as_of: String(snapshot),
+      ...(boundary.current?.id === streamer.id ? {as_of: boundary.current.cursor} : {}),
       senders:'false',
       search,
       search_mode: mode,
@@ -369,7 +370,10 @@ export function GiftHistory({ streamer, Modal, onClose }) {
       .then(async (response) => {
         if (!response.ok) throw new Error("历史记录暂时无法读取，请刷新重试");
         const data = await response.json();
-        if (!controller.signal.aborted) setResponse({key,data});
+        if (!controller.signal.aborted) {
+          boundary.current = {id: streamer.id, cursor: data.snapshot ?? data.as_of};
+          setResponse({key,data});
+        }
       })
       .catch((reason) => {
         if (!controller.signal.aborted) setResponse({key,error:reason.message});
@@ -378,7 +382,8 @@ export function GiftHistory({ streamer, Modal, onClose }) {
   }, [streamer.id, page, search, mode, day, order, snapshot, waiting, key]);
   const refresh = () => {
     setPage(1);
-    setSnapshot(Date.now() / 1000);
+    boundary.current = null;
+    setSnapshot(prev => Math.max(Date.now() / 1000, prev + 0.001));
   };
   return (
     <Modal
@@ -499,7 +504,7 @@ export function GiftHistory({ streamer, Modal, onClose }) {
           </button>
         </div>
       </div>
-      <LazyDonorRanking streamer={streamer} search={search} searchMode={mode} waiting={loading||!!error} day={day} asOf={snapshot}/>
+      <LazyDonorRanking streamer={streamer} search={search} searchMode={mode} waiting={loading||!!error} day={day} asOf={result?.snapshot ?? result?.as_of}/>
       <p className="valuation-note">
         价格、昵称或财富等级未取得时显示“—”或“未记录”；旧版没有保存的资料无法追溯补齐。价值单位为钻，不代表主播实际到账收益。
       </p>

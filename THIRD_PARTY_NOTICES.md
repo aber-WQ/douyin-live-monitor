@@ -1,4 +1,4 @@
-# 第三方代码及许可 · v0.2.32.29
+# 第三方代码及许可 · v0.2.32.30
 
 本项目为独立实现与上游组件的组合，按 GNU Affero General Public License v3 发布，许可全文见 LICENSE。保留上游权利人的版权、许可及免责说明，不提供担保。公开发行整理日期 2026-12-27，修改范围为项目集成、分发脚本及文档。对应源码随包提供。
 
@@ -29,7 +29,7 @@
 
 ## 依赖许可
 
-本公开包不分发 Chrome，浏览器由用户自行安装并受其服务条款约束。其余随附依赖各自适用原许可，详见包内 licenses 及各组件声明。
+本公开包不分发 Chrome，浏览器由用户自行安装或确认后从 Google 官方直接下载并受其服务条款约束。其余随附依赖各自适用原许可，详见包内 licenses 及各组件声明。
 
 - CPython 3.12：PSF License；随 PyInstaller 的运行时许可一并保留。
 - PyInstaller 6.22.3：GPL with bootloader exception。

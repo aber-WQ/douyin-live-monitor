@@ -875,24 +875,23 @@ def create_app(data_directory=DATA, port=8765):
         return app.state.db.today_detail(identifier,include_senders=senders)
 
     @app.get('/api/streamers/{identifier}/senders')
-    def donor_ranking(identifier:str,room_id:str|None=None,search:str=Query(default='',max_length=100),search_mode:GiftSearchMode='exact',day:str|None=None,as_of:float|None=None):
-        if as_of is not None and (not math.isfinite(as_of) or as_of<=0 or as_of>time.time()+5):raise HTTPException(400,'时间边界无效')
+    def donor_ranking(identifier:str,room_id:str|None=None,search:str=Query(default='',max_length=100),search_mode:GiftSearchMode='exact',day:str|None=None,as_of:str|None=Query(default=None,max_length=64)):
         try:return app.state.db.gift_records(identifier,room_id=room_id,search=search,search_mode=search_mode,day=day,as_of=as_of,donors_only=True)
-        except ValueError:raise HTTPException(400,'日期格式无效') from None
+        except ValueError:raise HTTPException(400,'日期或时间边界无效') from None
 
     @app.get("/api/streamers/{identifier}/gifts")
     def gift_records(identifier: str, room_id: str | None = None,
                      search: str = Query(default="", max_length=100), search_mode: GiftSearchMode = "exact", day: str | None = None,
                      page: int = Query(default=1, ge=1, le=100000),
                      page_size: int = Query(default=50, ge=1, le=200),
-                     as_of: float | None = None, order: Literal["asc", "desc"] = "desc",senders:bool=True):
-        if as_of is not None and (not math.isfinite(as_of) or as_of <= 0 or as_of > time.time() + 5):
-            raise HTTPException(400, "历史记录时间边界无效，请刷新")
+                     as_of: str | None = Query(default=None,max_length=64), order: Literal["asc", "desc"] = "desc",senders:bool=True):
         try:
-            return app.state.db.gift_records(identifier, room_id=room_id, search=search, search_mode=search_mode, day=day,
+            result = app.state.db.gift_records(identifier, room_id=room_id, search=search, search_mode=search_mode, day=day,
                                              page=page, page_size=page_size, as_of=as_of, order=order,include_senders=senders)
+            cursor = result["as_of"]
+            return {**result, "snapshot":cursor, "as_of":float(cursor.split(":")[0])}
         except ValueError:
-            raise HTTPException(400, "日期格式应为 YYYY-MM-DD") from None
+            raise HTTPException(400, "日期或历史记录时间边界无效，请刷新") from None
 
     @app.post("/api/auth/login")
     def login():

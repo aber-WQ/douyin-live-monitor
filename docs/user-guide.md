@@ -1,6 +1,6 @@
 # 抖音直播监控 · 产品使用教程
 
-[下载 Windows v0.2.32.29](https://github.com/aber-WQ/douyin-live-monitor/releases/tag/v0.2.32.29) · 公开下载。登录和验证需本机安装 Google Chrome。
+[下载 Windows v0.2.32.30](https://github.com/aber-WQ/douyin-live-monitor/releases/tag/v0.2.32.30) · 公开下载。本机没有 Chrome 时，在登录或人工验证时确认从 Google 官网下载即可。
 
 ## 快速上手｜第一次看直播数据
 

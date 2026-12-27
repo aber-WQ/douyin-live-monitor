@@ -34,7 +34,14 @@ def interactive_browser(profile,url,cancelled,on_started,on_finished):
         startup=None
         if os.name=='nt':
             startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=1
-        process=subprocess.Popen([browser_executable(),f'--user-data-dir={profile}',f'--remote-debugging-port={port}',
+        try:
+            executable = browser_executable()
+        except FileNotFoundError:
+            from .browser_setup import prepare_browser
+            executable = prepare_browser(cancelled)
+        if cancelled.is_set():
+            raise RuntimeError("临时验证已取消")
+        process=subprocess.Popen([executable,f'--user-data-dir={profile}',f'--remote-debugging-port={port}',
             '--remote-debugging-address=127.0.0.1','--no-first-run','--no-default-browser-check',
             '--window-position=40,40','--window-size=1000,700','--new-window',url],
             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,startupinfo=startup)

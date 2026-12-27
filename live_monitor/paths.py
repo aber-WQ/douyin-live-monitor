@@ -46,5 +46,10 @@ def browser_executable():
         executable = Path(folder) / "Google/Chrome/Application/chrome.exe"
         if executable.is_file():
             return str(executable)
-    raise RuntimeError("缺少登录浏览器，请使用完整便携包")
+    local = os.environ.get("LOCALAPPDATA")
+    if local:
+        chrome = Path(local) / "Google/Chrome/Application/chrome.exe"
+        if chrome.is_file():
+            return str(chrome)
+    raise FileNotFoundError("缺少登录浏览器，请安装 Google Chrome")
 

@@ -646,15 +646,30 @@ class Database(Trends,Reporting,TodayGifts,AudienceStorage,RankHistoryStorage,St
     @read_query
     def gift_records(self, identifier, *, room_id=None, search="", search_mode="exact", day=None, page=1, page_size=50, as_of=None, order="desc", include_senders=True, donors_only=False):
         """All retained combo groups, with a fixed insertion boundary for pagination."""
-        until = min(as_of or time.time(), time.time())
+        # Wall time can repeat, even across two commits. Pin the insertion
+        # frontier in the same WAL read transaction as the first page.
+        now = time.time()
+        stamp, sep, limit = str(now if as_of is None else as_of).partition(":")
+        until = float(stamp)
+        if not 0 < until <= now + 5:
+            raise ValueError("Invalid history timestamp")
+        if sep:
+            if not limit.isdecimal() or len(limit) > 19 or int(limit) >= 2**63:
+                raise ValueError("Invalid history cursor")
+            last_row = int(limit)
+        else:
+            until = min(until, now)
+            with self.lock:
+                last_row = self.connection.execute("SELECT IFNULL(MAX(rowid),0) FROM gifts").fetchone()[0]
+        cursor = f"{until}:{last_row}"
         since = retention_cutoff()
         if day:
             local_day = date.fromisoformat(day)
             since = max(since, datetime.combine(local_day, datetime.min.time(), SHANGHAI).timestamp())
             until = min(until, datetime.combine(local_day + timedelta(days=1), datetime.min.time(), SHANGHAI).timestamp() - .000001)
         where,args=self._identity_filter(identifier)
-        where += " AND observed_at>=? AND observed_at<=?"
-        args += [since, until]
+        where += " AND observed_at>=? AND observed_at<=? AND rowid<=?"
+        args += [since, until, last_row]
         if room_id:
             where += " AND room_id=?"
             args.append(str(room_id))
@@ -689,7 +704,7 @@ class Database(Trends,Reporting,TodayGifts,AudienceStorage,RankHistoryStorage,St
                 [*args, page_size, (page - 1) * page_size]).fetchall()
             totals = self._gift_totals(where, args,include_senders)
             return {"items": self._review_records(records,identifier), "total": total, "page": page, "page_size": page_size,'date_basis':'first_observed',
-                    "pages": max(1, (total + page_size - 1) // page_size), "as_of": as_of or until,
+                    "pages": max(1, (total + page_size - 1) // page_size), "as_of": cursor,
                     "from": since, "until": until, "summary": self._review_totals(totals,identifier,room_id,day)}
 
     def _gift_totals(self, where, args,include_senders=True):

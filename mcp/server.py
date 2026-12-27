@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 SERVER_NAME = "live-monitor-readonly"
-SERVER_VERSION = "0.2.32.29+mcp1"
+SERVER_VERSION = "0.2.32.30+mcp1"
 PROTOCOL_VERSIONS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 DEFAULT_PROTOCOL = "2024-11-05"
 API_BASE = "http://127.0.0.1:8765"

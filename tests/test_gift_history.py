@@ -101,6 +101,49 @@ class GiftHistoryTests(unittest.TestCase):
         self.assertEqual(len(set(keys)), 7)
         self.assertEqual(second['total'], 7)
 
+    def test_equal_clock_snapshot_includes_only_original_rows_and_senders(self):
+        from unittest.mock import patch
+        with patch("time.time", return_value=time.time()):
+            empty = self.db.gift_records(self.streamer)
+            for i in range(1, 8):
+                self.gift(i, sender=i)
+            first = self.db.gift_records(self.streamer, page_size=3)
+            self.gift(100, sender=100, quantity=500)
+            self.assertEqual(self.db.gift_records(self.streamer, as_of=empty["as_of"])["total"], 0)
+            for order in ("asc", "desc"):
+                pages = [self.db.gift_records(self.streamer, page=p, page_size=3, order=order,
+                                              as_of=first["as_of"]) for p in (1, 2, 3)]
+                self.assertEqual([len(p["items"]) for p in pages], [3, 3, 1])
+                self.assertEqual(len({r["event_key"] for p in pages for r in p["items"]}), 7)
+                self.assertEqual([p["summary"]["quantity"] for p in pages], [7, 7, 7])
+            donors = self.db.gift_records(self.streamer, as_of=first["as_of"], donors_only=True)
+            self.assertEqual(donors["top_senders"], first["summary"]["top_senders"])
+            self.assertEqual(len(donors["top_senders"]), 5)
+            self.assertEqual(self.db.gift_records(self.streamer)["summary"]["top_senders"][0]["quantity"], 500)
+            self.assertEqual(self.db.gift_records(self.streamer)["summary"]["quantity"], 507)
+
+    def test_page_cursor_http_roundtrip(self):
+        from fastapi.testclient import TestClient
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from live_monitor.app import create_app
+        with tempfile.TemporaryDirectory() as directory, patch("live_monitor.app.Monitor",
+                return_value=SimpleNamespace(stop=lambda: None)):
+            app = create_app(directory, 18941)
+            with TestClient(app, base_url="http://127.0.0.1:18941") as client, patch.object(
+                    app.state, "db", self.db), patch("time.time", return_value=time.time()):
+                url = f"/api/streamers/{self.streamer}"
+                self.gift(1)
+                result = client.get(url + "/gifts").json()
+                self.assertIsInstance(result["as_of"], float)
+                self.gift(2, quantity=30, sender=10)
+                params = {"as_of": result["snapshot"]}
+                self.assertEqual(client.get(url + "/gifts", params=params).json()["total"], 1)
+                self.assertEqual(client.get(url + "/senders", params=params).json()["top_senders"][0]["quantity"], 1)
+                self.assertEqual(client.get(url + "/gifts").json()["total"], 2)
+                for invalid in ["nan", "1:-1", "1:9999999999999999999", "1:2:3"]:
+                    self.assertEqual(client.get(url + "/gifts", params={"as_of": invalid}).status_code, 400)
+
     def test_seven_day_history_search_and_room_scope(self):
         self.gift(1, room='8', name='跑车')
         self.gift(2, room='18', name='嘉年华')
