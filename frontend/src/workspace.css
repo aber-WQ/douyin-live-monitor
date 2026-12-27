@@ -1,0 +1,149 @@
+.workspace-controls select,.workspace-settings summary {background:var(--ui-inset);}
+.workspace-settings>div {max-width:calc(100vw - 40px);}
+.workbench-panel-heading h2 {display:inline-flex;align-items:center;gap:8px;}
+.workbench-panel-heading h2 .bi {color:var(--ui-cyan);}
+.workbench-panel-heading .text-button,.workbench-filters .secondary {padding:4px 6px;font-size:13px;}
+.workbench-panel-heading .text-button:hover {color:var(--ui-text);background:var(--ui-raised);border-radius:5px;}
+.workbench-panel-heading .muted {color:var(--ui-muted);}
+.workbench-panel-actions {gap:6px;}
+.workbench-panel .chart-choice {margin:0;padding:2px;gap:1px;border-color:var(--ui-rule);}
+.workbench-panel .chart-choice button {font-size:12px;padding:4px 10px;}
+.workbench-panel .workbench-filters :is(input:not([type=checkbox]),select) {font-size:13px;min-height:31px;max-width:100%;}
+.workbench-shell .workbench-filters input::placeholder {color:var(--ui-muted);}
+.workbench-shell .workbench-table thead th,.workbench-shell .rank-table thead th {height:36px;color:var(--ui-muted);font-size:12px;white-space:normal;}
+.workbench-shell .workbench-table tbody th {white-space:normal;}
+.workbench-shell .workbench-table .workbench-identity,.workbench-shell .workbench-table tbody .workbench-row-actions {box-shadow:none;}
+.workbench-shell .workbench-table .metric-value strong,.workbench-shell .rank-table .metric-value strong {font-weight:650;}
+.workbench-shell .workbench-table .workbench-identity-line .streamer-link strong {font-size:14px;font-weight:600;}
+.workbench-shell .workbench-table .metric-value strong,.workbench-shell .workbench-number,
+.workbench-shell .rank-reading,.workbench-shell .workbench-table td,.rank-table td {overflow-wrap:anywhere;white-space:normal;}
+.workbench-shell .rank-reading {flex-wrap:wrap;max-width:100%;row-gap:1px;}
+.workbench-shell .live-check.concise {margin:0;}
+.workbench-shell .row-actions {flex-wrap:wrap;}
+.workbench-shell .workbench-identity-meta {flex-wrap:wrap;row-gap:1px;margin-top:2px;}
+.workbench-shell .workbench-identity-info {flex:1 1 30px;margin:0;}
+.workbench-shell .workbench-table .row-actions .icon-button {font-size:14px;}
+.workbench-shell .workbench-table .workbench-gift-status {cursor:pointer;}
+.workbench-th .column-sort {max-width:100%;}
+.workbench-th .column-drag:focus-visible {opacity:1;}
+.metric-toggle {font-size:12px;white-space:nowrap;padding:1px 5px;color:var(--ui-blue);}
+.metric-toggle i {font-size:10px;}
+.workbench-shell .workbench-table .metric-tray>td {height:auto;padding:0;background:var(--ui-inset);position:static;}
+.metric-tray dl {
+  margin:0;padding:7px 14px;display:grid;gap:10px 18px;
+  grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));
+}
+.metric-tray dl>div {display:flex;align-items:center;gap:9px;min-width:0;}
+.metric-tray dt {color:var(--ui-muted);font-size:12px;flex-shrink:0;max-width:45%;}
+.metric-tray dd {margin:0;min-width:0;}
+.metric-tray [data-column=gifts] {display:block;}
+.workbench-shell .workbench-table .metric-tray .metric-value {flex-direction:row;align-items:center;flex-wrap:wrap;}
+.workbench-shell .workbench-table .metric-tray .metric-value strong {font-size:14px;}
+.workbench-shell.compact .workbench-table :is(th,td) {padding-block:3px;}
+.workbench-shell .rank-table .board-name {min-width:0;}
+.workbench-shell .rank-table .board-row-actions {justify-content:center;flex-wrap:nowrap;}
+.workbench-shell .rank-table tr>th:last-child {text-align:center;}
+.workbench-shell .rank-table .gap-cell {font-size:12px;color:var(--ui-muted);}
+.workbench-shell .rank-table .rank {font-variant-numeric:tabular-nums;}
+.workbench-rank {container:board / inline-size;}
+/* Same cells, same growth baselines. Put each gap immediately below its metric. */
+@container board (max-width: 730px) {
+  .rank-table .board-row-actions .text-button span {display:none;}
+  .rank-table .board-row-actions .text-button {width:26px;justify-content:center;}
+  .rank-table .board-row-actions .text-button .bi {font-size:15px;}
+  .rank-table .rank-actions {width:78px;}
+  .workbench-shell .rank-table.rank-hour :is(td,th) {padding-inline:4px;}
+  .workbench-shell .rank-table .board-name {gap:4px;}
+}
+@container board (max-width: 620px) {
+  .workbench-shell .rank-table.rank-hour,.rank-hour :is(thead,tbody) {display:block;}
+  .rank-hour thead {position:sticky;top:0;z-index:5;}
+  .rank-hour colgroup {display:none;}
+  .rank-hour tr {display:grid;grid-template-columns:44px minmax(0,1fr) 24% 23% 72px;align-items:stretch;}
+  .rank-hour thead tr {background:var(--ui-raised);}
+  .workbench-shell .rank-table.rank-hour tr>:is(th,td) {display:flex;align-items:center;padding-block:5px;border-top:none;}
+  .rank-hour tr>:is(:nth-child(1),:nth-child(2),:last-child) {grid-row:1 / 3;}
+  .rank-hour tr>:first-child {flex-direction:column;justify-content:center;}
+  .rank-hour tr>:last-child {grid-column:5;justify-content:center;}
+  .rank-hour tr>:nth-child(3) {grid-column:3;}
+  .rank-hour tr>:nth-child(5) {grid-column:4;grid-row:1;}
+  .workbench-shell .rank-hour thead th:is(:nth-child(4),:nth-child(6)) {display:none;}
+  .workbench-shell .rank-hour tbody tr>:is(:nth-child(3),:nth-child(5)) {border-bottom:none;padding-bottom:0;}
+  .workbench-shell .rank-hour tbody tr>:is(:nth-child(4),:nth-child(6)) {grid-row:2;padding-top:0;font-size:11px;}
+  .rank-hour tr>:nth-child(4) {grid-column:3;}
+  .rank-hour tr>:nth-child(6) {grid-column:4;}
+  .rank-hour .gap-cell::before {content:'差 ';margin-right:3px;color:var(--ui-muted);flex:none;}
+  .rank-hour .board-name {width:100%;}
+}
+@container board (max-width: 455px) {
+  .rank-hour tr {grid-template-columns:36px minmax(0,1fr) 26% 25% 38px;}
+  .rank-hour .board-name .avatar {display:none;}
+  .rank-hour .board-row-actions {flex-direction:column;}
+  .workbench-shell .rank-table.rank-hour .metric-value strong {font-size:13px;}
+  .workbench-shell .rank-table .delta {white-space:normal;overflow-wrap:anywhere;}
+  .workbench-rank .workbench-panel-heading,.workbench-rank .workbench-filters {gap:5px;}
+  .workbench-rank .workbench-panel-heading .muted {order:3;flex-basis:100%;}
+  .workbench-shell .rank-table .board-name strong {white-space:normal;overflow-wrap:anywhere;}
+}
+@media(max-width:760px), (max-height:480px) {
+  .workbench-panel-heading {gap:5px;}
+  .workbench-panel-actions {gap:1px;}
+  .workbench-panel-heading .text-button {font-size:12px;}
+  .workbench-filters {gap:5px;}
+  .workbench-shell .workbench-filters :is(input:not([type=checkbox]),select){flex:1 1 112px;}
+  .workbench-shell .footer-actions {flex-wrap:wrap;}
+}
+@media(max-width:520px) {
+  .workspace-status .service-times {justify-content:flex-start;}
+  .workbench-shell .workbench-identity-meta {margin-left:2px;}
+  .segmented {flex-wrap:wrap;min-width:0;}
+}
+
+.detail-links {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.detail-links button {border-radius:6px;padding:6px 10px;color:var(--ui-blue);font-size:13px;background:var(--ui-raised);}
+.detail-links button:hover {color:var(--ui-cyan);background:var(--ui-selected);}
+.streamer-drawer .detail-section-heading h3 {scroll-margin-top:108px;}
+.streamer-drawer .board-name h2 {overflow-wrap:anywhere;}
+.workbench-shell .rank-table .board-row-actions .text-button {min-width:24px;}
+.workbench-shell .rank-table tbody th {background:transparent;}
+.workbench-shell .rank-table tbody td {border-top:0;}
+.workbench-shell .rank-table .board-name small {color:var(--ui-positive);}
+.workbench-shell .rank-table .rank {display:block;line-height:1.4;font-weight:600;}
+.workbench-shell .rank-table .delta.flat {display:none;}
+.workbench-shell .rank-table .rank-1 {color:var(--ui-warning);}
+.workbench-shell .rank-table .rank-3 {color:var(--ui-warning);}
+.workbench-shell .workbench-trends .trend-card-heading select {width:auto;max-width:50%;}
+
+.shared-legend {display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;padding:4px 12px 0;}
+.shared-legend button {display:flex;align-items:center;gap:6px;padding:3px 1px;font-size:12px;color:var(--ui-text);}
+.shared-legend button span {max-width:10em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.shared-legend i {width:17px;border-top:3px var(--stroke) var(--curve);}
+.shared-legend button:hover {color:var(--ui-text);}
+.shared-legend button[aria-pressed=false] {text-decoration:line-through;color:var(--ui-muted);}
+.shared-legend button[aria-pressed=false] i {border-color:var(--ui-border);}
+.shared-legend .restore-curves {color:var(--ui-cyan);}
+@media(min-width:801px){
+  .workbench-boards {grid-template-columns:minmax(394px,var(--rank-split)) 10px minmax(272px,var(--rank-rest));}
+}
+.workbench-shell .rank-table .board-row-actions {display:flex;flex-direction:row;align-items:center;gap:4px;}
+.workbench-shell .rank-table .board-row-actions .text-button {width:auto;max-width:100%;min-width:25px;}
+@container board (max-width:455px) {
+  .workbench-shell .rank-table.rank-hour .board-row-actions {flex-direction:column;}
+}
+.workbench-shell .workbench-gift-status {gap:3px;}
+.workbench-shell .workbench-gift-status input {width:13px;}
+
+/* Each row shares its tracks with the header. Changes can't resize other rows.
+   Retain offscreen DOM, form state, drag targets and growth baselines. */
+.workbench-table,.workbench-table :is(thead,tbody),.workbench-table .metric-tray {display:block;}
+.workbench-table tr:not(.metric-tray) {display:grid;grid-template-columns:var(--tracks);}
+.workbench-table thead {position:sticky;top:0;z-index:5;}
+.workbench-shell .workbench-table tr:not(.metric-tray)>:is(td,th) {
+  display:flex;flex-direction:column;justify-content:center;height:auto;min-height:36px;
+  position:relative;top:auto;right:auto;left:auto;z-index:auto;
+}
+.workbench-shell .workbench-table tr:not(.metric-tray)>:is(td,th)>* {min-width:0;max-width:100%;}
+.workbench-shell .workbench-table .workbench-row-actions .row-actions {display:flex;align-items:center;}
+.workbench-shell .workbench-table .metric-tray td {display:block;}
+.workbench-table[data-many=true] tbody tr {content-visibility:auto;contain-intrinsic-block-size:auto 60px;}
+.workbench-table[data-many=true] tbody tr.metric-tray {contain-intrinsic-block-size:auto 42px;}

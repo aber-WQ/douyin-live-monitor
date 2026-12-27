@@ -1,0 +1,3 @@
+.metric-growth { transition: color .12s ease-out; }
+.metric-growth.is-growing { color: var(--ui-positive); text-shadow: 0 0 8px #16284b1a; }
+@media (prefers-reduced-motion: reduce) { .metric-growth { transition: none; } }

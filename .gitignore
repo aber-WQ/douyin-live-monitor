@@ -1,0 +1,14 @@
+.venv/
+.ruff_cache/
+data/
+.update-staging/
+.update-backups/
+build/
+dist/
+portable-smoke/
+.playwright-cli/
+__pycache__/
+*.pyc
+node_modules/
+output/
+

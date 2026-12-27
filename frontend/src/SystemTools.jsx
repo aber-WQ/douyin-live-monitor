@@ -1,0 +1,16 @@
+import React,{useEffect,useState} from 'react';
+const mb=value=>value==null?'—':(value/1048576).toLocaleString('zh-CN',{maximumFractionDigits:1})+' MB';
+const clock=at=>at?new Date(at*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'尚未收到';
+export function BackupDialog({Modal,api,appToken,onClose}){
+ const [data,setData]=useState(null),[busy,setBusy]=useState(false),[restoring,setRestoring]=useState(false),[jobId,setJobId]=useState(null),[message,setMessage]=useState(''),[error,setError]=useState('');
+ async function load(){try{const r=await fetch('/api/backups');if(!r.ok)throw Error('备份列表读取失败');const d=await r.json();setData(d);if(restoring&&d.restore_result?.job_id===jobId){setRestoring(false);setMessage(d.restore_result.ok?'还原已完成，原数据已另存为还原前备份':'还原未完成，原数据保留：'+d.restore_result.message);}}catch(e){if(!restoring)setError(e.message);}}
+ useEffect(()=>{load();},[]);
+ useEffect(()=>{if(!restoring)return;const timer=setInterval(load,3000);return()=>clearInterval(timer);},[restoring,jobId]);
+ async function create(){setBusy(true);setError('');try{const saved=await api('/api/backups');setMessage(saved.importable===false?'已创建本机备份，超过导入上限。请从本机列表还原，迁移请复制完整 data。':'备份已创建，可下载保存到其他位置');await load();}catch(e){setError(e.message);}finally{setBusy(false);}}
+ function confirm(){return window.confirm('还原会替换当前统计和主播配置，并短暂停止采集。程序会先保存还原前备份，登录资料保留。确定继续？');}
+ async function restore(id){if(!confirm())return;setBusy(true);setError('');try{const d=await api(`/api/backups/${id}/restore`);setJobId(d.job_id);setRestoring(true);setMessage('正在停止采集并还原，请等待软件重新连接…');}catch(e){setError(e.message);}finally{setBusy(false);}}
+ async function upload(file){if(!file||!confirm())return;setBusy(true);setError('');try{const r=await fetch('/api/backups/import-restore',{method:'POST',headers:{'Content-Type':'application/zip','X-App-Token':appToken},body:file});const d=await r.json();if(!r.ok)throw Error(d.detail||'还原失败');setJobId(d.job_id);setRestoring(true);setMessage('备份验证通过，正在还原并重新连接…');}catch(e){setError(e.message);}finally{setBusy(false);}}
+ return <Modal title="数据备份与还原" onClose={()=>!busy&&!restoring&&onClose()} className="report-dialog"><p className="form-hint">备份包含统计、日汇总、主播配置和分组，不含登录资料。换电脑还原后需要在新电脑重新登录；已超出七天的明细会按保留规则清理。</p>
+ <div className="modal-actions"><button className="primary" disabled={busy||restoring} onClick={create}>{busy?'正在处理…':'创建数据备份'}</button><label className="secondary">导入备份并还原<input aria-label="导入数据备份" type="file" accept=".zip" disabled={busy||restoring} onChange={e=>{const f=e.target.files[0];e.target.value='';upload(f);}}/></label></div>
+ {message&&<p role="status">{message}</p>}{error&&<p className="form-error" role="alert">{error}</p>}<div className="backup-list">{data?.items.map(b=><div key={b.id}><span>{clock(b.created_at)} · {b.reason==='before_restore'?'还原前自动备份':'数据备份'}<small>{b.version&&'版本 '+b.version+' · '}{mb(b.bytes)}{b.oversized?' · 超出本机还原上限':b.importable===false?' · 仅本机还原':''}</small></span><span><a className="text-button" href={`/api/backups/${b.id}/download`} download>下载</a><button className="text-button" disabled={busy||restoring||b.oversized} onClick={()=>restore(b.id)}>还原</button></span></div>)}</div>{data&&!data.items.length&&<p>尚无手动数据备份</p>}</Modal>;
+}

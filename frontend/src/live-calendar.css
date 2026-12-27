@@ -1,0 +1,20 @@
+.modal.live-calendar-dialog { width: min(440px, calc(100vw - 32px)); }
+.live-calendar-summary { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 12px; font-variant-numeric:tabular-nums; }
+.live-calendar-summary span { color:var(--ui-muted); font-size:13px; }
+.live-calendar-summary b { color:var(--ui-blue); font-size:18px; }
+.live-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; text-align:center; }
+.live-calendar-weekday { color:var(--ui-muted); font-size:12px; }
+.live-calendar-day { display:grid; min-height:35px; place-items:center; border:1px solid transparent; border-radius:5px; background:var(--ui-inset); color:var(--ui-muted); font-size:14px; font-variant-numeric:tabular-nums; }
+.live-calendar-day.observed { border-color:#9fbef3; background:var(--ui-selected); color:var(--ui-text); font-weight:700; }
+.live-calendar-day.today { outline:1px solid #9fbef3; outline-offset:-3px; }
+.live-calendar-dates { margin:14px 0 6px; line-height:1.6; }
+.live-calendar-dates b { margin-right:6px; }
+.live-calendar-note { margin:0; font-size:12px; line-height:1.5; }
+.workbench-identity-meta { display:flex; align-items:center; gap:6px; margin:3px 0 0 30px; min-width:0; }
+.workbench-identity-meta .workbench-identity-info { margin:0; }
+.workbench-identity-meta .live-calendar-button {
+  display:inline-flex; align-items:center; flex:none; gap:5px; border:1px solid var(--ui-border);
+  padding:1px 6px; min-height:23px; border-radius:5px; color:var(--ui-subtle-text); background:var(--ui-selected); font-size:12px;
+  font-weight:500; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.workbench-identity-meta .live-calendar-button:hover { border-color:#9fbef3; color:var(--ui-text); background:var(--ui-selected); }

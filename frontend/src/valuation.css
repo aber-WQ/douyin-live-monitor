@@ -1,0 +1,81 @@
+.gift-value {
+  display: inline-grid;
+  gap: 3px;
+  max-width: 100%;
+  line-height: 1.4;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+.gift-value .diamond-main {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ui-warning);
+  overflow-wrap: anywhere;
+}
+.gift-value .diamond-main > span {
+  font-size: 0.7em;
+  font-weight: 400;
+}
+.gift-value.prominent .diamond-main {
+  font-size: 24px;
+}
+.gift-value small {
+  display: block;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: var(--ui-muted) !important;
+}
+.gift-value .valuation-net {
+  color: var(--ui-positive) !important;
+}
+.gift-value .valuation-unpriced {
+  color: var(--ui-warning) !important;
+}
+.gift-overview > div > .gift-value {
+  margin: 0;
+}
+.report-total-cards .gift-value .diamond-main {
+  margin: 0;
+}
+.valuation-form {
+  display: grid;
+  gap: 14px;
+}
+.valuation-form > label {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 16px;
+  align-items: center;
+}
+.valuation-form input {
+  width: 100%;
+  background: var(--ui-raised);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  border-radius: 6px;
+  padding: 9px;
+}
+.valuation-form .form-hint {
+  margin: 0;
+  line-height: 1.65;
+}
+.valuation-preview {
+  padding: 16px;
+  background: var(--ui-raised);
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+@media (max-width: 600px) {
+  .valuation-form > label {
+    grid-template-columns: 1fr;
+  }
+  .valuation-preview {
+    flex-direction: column;
+  }
+}
